@@ -51,7 +51,10 @@ jobs:
                   attestations: true
                   skip-existing: true
             - name: Verify npm authentication
-              run: npm whoami
+              run: |
+                  npm whoami
+                  npm token list
+                  npm org ls fusion || true
               env:
                   NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
             - name: Publish to npm
