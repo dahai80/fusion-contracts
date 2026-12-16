@@ -22,7 +22,7 @@
     "dependencies": {},
     "devDependencies": {
         "json-schema-to-typescript": "15.0.4",
-        "typescript": "^5.9.0"
+        "typescript": "^7.0.2"
     },
     "scripts": {
         "generate": "node scripts/generate-typescript.mjs",
