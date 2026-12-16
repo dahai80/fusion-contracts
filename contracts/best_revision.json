@@ -1,0 +1,41 @@
+{
+  "properties": {
+    "revision": {
+      "title": "Revision",
+      "type": "integer"
+    },
+    "pptx_uri": {
+      "title": "Pptx Uri",
+      "type": "string"
+    },
+    "harness_score": {
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Harness Score",
+      "type": "number"
+    },
+    "remaining_warnings": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Remaining Warnings",
+      "type": "integer"
+    },
+    "diagnostics_snapshot": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Diagnostics Snapshot",
+      "type": "array"
+    }
+  },
+  "required": [
+    "revision",
+    "pptx_uri",
+    "harness_score"
+  ],
+  "title": "BestRevision",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fusion.local/contracts/best_revision.json"
+}

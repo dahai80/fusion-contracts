@@ -1,0 +1,35 @@
+{
+    "name": "@fusion/contracts",
+    "version": "0.1.0",
+    "description": "Versioned JSON Schema contracts and generated types for Fusion",
+    "license": "Apache-2.0",
+    "type": "module",
+    "types": "typescript/index.d.ts",
+    "exports": {
+        ".": {
+            "types": "typescript/index.d.ts"
+        },
+        "./contracts/*.json": "./contracts/*.json",
+        "./package.json": "./package.json"
+    },
+    "files": [
+        "contracts",
+        "typescript",
+        "README.md",
+        "LICENSE"
+    ],
+    "sideEffects": false,
+    "dependencies": {},
+    "devDependencies": {
+        "json-schema-to-typescript": "15.0.4",
+        "typescript": "^5.9.0"
+    },
+    "scripts": {
+        "generate": "node scripts/generate-typescript.mjs",
+        "test": "node --test tests/typescript.test.mjs",
+        "typecheck": "tsc --noEmit --strict --lib ES2020 --skipLibCheck typescript/index.d.ts"
+    },
+    "publishConfig": {
+        "access": "public"
+    }
+}

@@ -1,0 +1,103 @@
+{
+  "$defs": {
+    "JobState": {
+      "enum": [
+        "INIT_TRIAGE",
+        "RESEARCHING",
+        "GATE_RESEARCH",
+        "PLANNING_AST",
+        "COMPILING",
+        "GATE_STATIC",
+        "PATCHING_STATIC",
+        "RENDERING_PREVIEW",
+        "VISUAL_REVIEW",
+        "PATCHING_VISUAL",
+        "DELIVERED",
+        "DELIVERED_DEGRADED",
+        "FAILED_SAFE"
+      ],
+      "title": "JobState",
+      "type": "string"
+    }
+  },
+  "properties": {
+    "job_id": {
+      "title": "Job Id",
+      "type": "string"
+    },
+    "status": {
+      "$ref": "#/$defs/JobState"
+    },
+    "pptx_uri": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Pptx Uri"
+    },
+    "revision": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Revision"
+    },
+    "harness_score": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Harness Score"
+    },
+    "degradation_flags": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Degradation Flags",
+      "type": "array"
+    },
+    "residual_warnings": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Residual Warnings",
+      "type": "array"
+    },
+    "fallback_markdown": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Fallback Markdown"
+    }
+  },
+  "required": [
+    "job_id",
+    "status"
+  ],
+  "title": "DeliveryResult",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fusion.local/contracts/delivery_result.json"
+}

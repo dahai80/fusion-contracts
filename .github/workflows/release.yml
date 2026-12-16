@@ -1,0 +1,63 @@
+name: Release
+
+on:
+    push:
+        tags: ["v*"]
+    workflow_dispatch:
+        inputs:
+            version:
+                description: "Version to publish, for example 0.1.0"
+                required: true
+
+permissions:
+    contents: read
+
+jobs:
+    release:
+        runs-on: ubuntu-latest
+        environment: release
+        permissions:
+            contents: write
+            id-token: write
+        steps:
+            - uses: actions/checkout@v4
+            - uses: actions/setup-python@v5
+              with:
+                  python-version: "3.12"
+                  cache: pip
+            - run: python -m pip install -e ".[test,generate]" build ruff
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: "22"
+                  registry-url: "https://registry.npmjs.org"
+                  cache: npm
+            - run: npm ci
+            - name: Set release version
+              env:
+                  RELEASE_VERSION: ${{ inputs.version || github.ref_name }}
+              run: python scripts/version.py "$RELEASE_VERSION"
+            - run: python scripts/generate.py
+            - run: python -m pytest tests/ -q
+            - run: npm test
+            - run: npm run typecheck
+            - run: python -m ruff check src scripts tests build_backend.py
+            - run: python -m build
+            - run: npm pack
+            - run: python -m pip install --force-reinstall dist/*.whl
+            - run: python -I -c 'from fusion_contracts import CONTRACTS_DIR, __version__; assert len(list(CONTRACTS_DIR.glob("*.json"))) == 18; print(__version__)'
+            - name: Publish to PyPI
+              uses: pypa/gh-action-pypi-publish@release/v1
+              with:
+                  attestations: true
+            - name: Publish to npm
+              run: npm publish --provenance --access public
+              env:
+                  NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+            - name: Publish source release
+              uses: softprops/action-gh-release@v2
+              with:
+                  generate_release_notes: true
+                  files: |
+                      dist/*.whl
+                      dist/*.tar.gz
+                      fusion-contracts-*.tgz

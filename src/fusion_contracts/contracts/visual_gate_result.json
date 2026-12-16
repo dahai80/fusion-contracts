@@ -1,0 +1,32 @@
+{
+  "properties": {
+    "passed": {
+      "title": "Passed",
+      "type": "boolean"
+    },
+    "visual_score": {
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Visual Score",
+      "type": "number"
+    },
+    "failed_slide_defects": {
+      "additionalProperties": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "title": "Failed Slide Defects",
+      "type": "object"
+    }
+  },
+  "required": [
+    "passed",
+    "visual_score"
+  ],
+  "title": "VisualGateResult",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fusion.local/contracts/visual_gate_result.json"
+}

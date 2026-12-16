@@ -1,0 +1,28 @@
+{
+  "properties": {
+    "passed": {
+      "title": "Passed",
+      "type": "boolean"
+    },
+    "citation_count": {
+      "minimum": 0,
+      "title": "Citation Count",
+      "type": "integer"
+    },
+    "gap_queries": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Gap Queries",
+      "type": "array"
+    }
+  },
+  "required": [
+    "passed",
+    "citation_count"
+  ],
+  "title": "ResearchGateResult",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fusion.local/contracts/research_gate_result.json"
+}

@@ -1,0 +1,30 @@
+{
+  "properties": {
+    "ref_id": {
+      "title": "Ref Id",
+      "type": "string"
+    },
+    "label": {
+      "title": "Label",
+      "type": "string"
+    },
+    "url": {
+      "title": "Url",
+      "type": "string"
+    },
+    "snippet": {
+      "title": "Snippet",
+      "type": "string"
+    }
+  },
+  "required": [
+    "ref_id",
+    "label",
+    "url",
+    "snippet"
+  ],
+  "title": "LockedSource",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fusion.local/contracts/locked_source.json"
+}

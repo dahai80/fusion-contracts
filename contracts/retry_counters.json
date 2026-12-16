@@ -1,0 +1,38 @@
+{
+  "properties": {
+    "research": {
+      "default": 0,
+      "title": "Research",
+      "type": "integer"
+    },
+    "static_patch": {
+      "default": 0,
+      "title": "Static Patch",
+      "type": "integer"
+    },
+    "visual_patch": {
+      "default": 0,
+      "title": "Visual Patch",
+      "type": "integer"
+    },
+    "total_patch_calls": {
+      "default": 0,
+      "title": "Total Patch Calls",
+      "type": "integer"
+    },
+    "infra_transient": {
+      "default": 0,
+      "title": "Infra Transient",
+      "type": "integer"
+    },
+    "revision_conflict": {
+      "default": 0,
+      "title": "Revision Conflict",
+      "type": "integer"
+    }
+  },
+  "title": "RetryCounters",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fusion.local/contracts/retry_counters.json"
+}

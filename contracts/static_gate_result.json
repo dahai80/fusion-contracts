@@ -1,0 +1,41 @@
+{
+  "properties": {
+    "passed": {
+      "title": "Passed",
+      "type": "boolean"
+    },
+    "static_score": {
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Static Score",
+      "type": "number"
+    },
+    "blocking_slide_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Blocking Slide Ids",
+      "type": "array"
+    },
+    "error_count": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Error Count",
+      "type": "integer"
+    },
+    "warning_count": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Warning Count",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "passed",
+    "static_score"
+  ],
+  "title": "StaticGateResult",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fusion.local/contracts/static_gate_result.json"
+}

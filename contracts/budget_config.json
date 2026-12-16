@@ -1,0 +1,48 @@
+{
+  "properties": {
+    "max_wall_sec": {
+      "default": 180.0,
+      "title": "Max Wall Sec",
+      "type": "number"
+    },
+    "max_tokens": {
+      "default": 120000,
+      "title": "Max Tokens",
+      "type": "integer"
+    },
+    "max_research_retries": {
+      "default": 2,
+      "title": "Max Research Retries",
+      "type": "integer"
+    },
+    "max_static_patch_rounds": {
+      "default": 3,
+      "title": "Max Static Patch Rounds",
+      "type": "integer"
+    },
+    "max_visual_patch_rounds": {
+      "default": 2,
+      "title": "Max Visual Patch Rounds",
+      "type": "integer"
+    },
+    "max_slide_patches": {
+      "default": 3,
+      "title": "Max Slide Patches",
+      "type": "integer"
+    },
+    "max_total_patch_calls": {
+      "default": 5,
+      "title": "Max Total Patch Calls",
+      "type": "integer"
+    },
+    "min_score_gain_per_round": {
+      "default": 0.05,
+      "title": "Min Score Gain Per Round",
+      "type": "number"
+    }
+  },
+  "title": "BudgetConfig",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fusion.local/contracts/budget_config.json"
+}

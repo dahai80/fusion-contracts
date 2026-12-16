@@ -1,0 +1,164 @@
+{
+  "$defs": {
+    "DeleteSlideOp": {
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "const": "delete_slide",
+          "title": "Op",
+          "type": "string"
+        },
+        "slide_id": {
+          "title": "Slide Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "op",
+        "slide_id"
+      ],
+      "title": "DeleteSlideOp",
+      "type": "object"
+    },
+    "InsertAfterOp": {
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "const": "insert_after",
+          "title": "Op",
+          "type": "string"
+        },
+        "target_slide_id": {
+          "title": "Target Slide Id",
+          "type": "string"
+        },
+        "slide": {
+          "$ref": "#/$defs/SlideNode"
+        }
+      },
+      "required": [
+        "op",
+        "target_slide_id",
+        "slide"
+      ],
+      "title": "InsertAfterOp",
+      "type": "object"
+    },
+    "ReorderSlidesOp": {
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "const": "reorder_slides",
+          "title": "Op",
+          "type": "string"
+        },
+        "slide_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Slide Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "op",
+        "slide_ids"
+      ],
+      "title": "ReorderSlidesOp",
+      "type": "object"
+    },
+    "ReplaceSlideOp": {
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "const": "replace_slide",
+          "title": "Op",
+          "type": "string"
+        },
+        "slide_id": {
+          "title": "Slide Id",
+          "type": "string"
+        },
+        "slide": {
+          "$ref": "#/$defs/SlideNode"
+        }
+      },
+      "required": [
+        "op",
+        "slide_id",
+        "slide"
+      ],
+      "title": "ReplaceSlideOp",
+      "type": "object"
+    },
+    "SlideNode": {
+      "additionalProperties": true,
+      "properties": {
+        "slide_id": {
+          "pattern": "^[a-zA-Z0-9_-]{2,48}$",
+          "title": "Slide Id",
+          "type": "string"
+        },
+        "layout": {
+          "title": "Layout",
+          "type": "string"
+        },
+        "kicker": {
+          "default": "",
+          "title": "Kicker",
+          "type": "string"
+        },
+        "title": {
+          "default": "",
+          "title": "Title",
+          "type": "string"
+        },
+        "takeaway": {
+          "default": "",
+          "title": "Takeaway",
+          "type": "string"
+        },
+        "body": {
+          "additionalProperties": true,
+          "title": "Body",
+          "type": "object"
+        },
+        "citations": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Citations",
+          "type": "array"
+        },
+        "speaker_notes": {
+          "default": "",
+          "title": "Speaker Notes",
+          "type": "string"
+        }
+      },
+      "required": [
+        "slide_id",
+        "layout"
+      ],
+      "title": "SlideNode",
+      "type": "object"
+    }
+  },
+  "anyOf": [
+    {
+      "$ref": "#/$defs/ReplaceSlideOp"
+    },
+    {
+      "$ref": "#/$defs/InsertAfterOp"
+    },
+    {
+      "$ref": "#/$defs/DeleteSlideOp"
+    },
+    {
+      "$ref": "#/$defs/ReorderSlidesOp"
+    }
+  ],
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fusion.local/contracts/patch_operation.json"
+}

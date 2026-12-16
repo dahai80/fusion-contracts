@@ -1,0 +1,13 @@
+include build_backend.py
+include LICENSE
+include README.md
+include README_CN.md
+recursive-include contracts *.json
+recursive-include typescript *.d.ts
+recursive-include templates *.jinja2
+recursive-include scripts *.py *.mjs
+recursive-include tests *.py *.mjs
+recursive-include .github *.yml *.yaml
+prune src/fusion_contracts/contracts
+prune src/fusion_contracts/typescript
+global-exclude *.py[cod]

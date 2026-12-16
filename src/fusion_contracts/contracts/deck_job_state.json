@@ -1,0 +1,382 @@
+{
+  "$defs": {
+    "BestRevision": {
+      "properties": {
+        "revision": {
+          "title": "Revision",
+          "type": "integer"
+        },
+        "pptx_uri": {
+          "title": "Pptx Uri",
+          "type": "string"
+        },
+        "harness_score": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Harness Score",
+          "type": "number"
+        },
+        "remaining_warnings": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Remaining Warnings",
+          "type": "integer"
+        },
+        "diagnostics_snapshot": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Diagnostics Snapshot",
+          "type": "array"
+        }
+      },
+      "required": [
+        "revision",
+        "pptx_uri",
+        "harness_score"
+      ],
+      "title": "BestRevision",
+      "type": "object"
+    },
+    "BudgetConfig": {
+      "properties": {
+        "max_wall_sec": {
+          "default": 180.0,
+          "title": "Max Wall Sec",
+          "type": "number"
+        },
+        "max_tokens": {
+          "default": 120000,
+          "title": "Max Tokens",
+          "type": "integer"
+        },
+        "max_research_retries": {
+          "default": 2,
+          "title": "Max Research Retries",
+          "type": "integer"
+        },
+        "max_static_patch_rounds": {
+          "default": 3,
+          "title": "Max Static Patch Rounds",
+          "type": "integer"
+        },
+        "max_visual_patch_rounds": {
+          "default": 2,
+          "title": "Max Visual Patch Rounds",
+          "type": "integer"
+        },
+        "max_slide_patches": {
+          "default": 3,
+          "title": "Max Slide Patches",
+          "type": "integer"
+        },
+        "max_total_patch_calls": {
+          "default": 5,
+          "title": "Max Total Patch Calls",
+          "type": "integer"
+        },
+        "min_score_gain_per_round": {
+          "default": 0.05,
+          "title": "Min Score Gain Per Round",
+          "type": "number"
+        }
+      },
+      "title": "BudgetConfig",
+      "type": "object"
+    },
+    "JobState": {
+      "enum": [
+        "INIT_TRIAGE",
+        "RESEARCHING",
+        "GATE_RESEARCH",
+        "PLANNING_AST",
+        "COMPILING",
+        "GATE_STATIC",
+        "PATCHING_STATIC",
+        "RENDERING_PREVIEW",
+        "VISUAL_REVIEW",
+        "PATCHING_VISUAL",
+        "DELIVERED",
+        "DELIVERED_DEGRADED",
+        "FAILED_SAFE"
+      ],
+      "title": "JobState",
+      "type": "string"
+    },
+    "RetryCounters": {
+      "properties": {
+        "research": {
+          "default": 0,
+          "title": "Research",
+          "type": "integer"
+        },
+        "static_patch": {
+          "default": 0,
+          "title": "Static Patch",
+          "type": "integer"
+        },
+        "visual_patch": {
+          "default": 0,
+          "title": "Visual Patch",
+          "type": "integer"
+        },
+        "total_patch_calls": {
+          "default": 0,
+          "title": "Total Patch Calls",
+          "type": "integer"
+        },
+        "infra_transient": {
+          "default": 0,
+          "title": "Infra Transient",
+          "type": "integer"
+        },
+        "revision_conflict": {
+          "default": 0,
+          "title": "Revision Conflict",
+          "type": "integer"
+        }
+      },
+      "title": "RetryCounters",
+      "type": "object"
+    },
+    "SlidePatchHistory": {
+      "properties": {
+        "patch_count": {
+          "default": 0,
+          "title": "Patch Count",
+          "type": "integer"
+        },
+        "seen_hashes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Seen Hashes",
+          "type": "array"
+        },
+        "last_defect_count": {
+          "default": 999,
+          "title": "Last Defect Count",
+          "type": "integer"
+        },
+        "l1_downgraded": {
+          "default": false,
+          "title": "L1 Downgraded",
+          "type": "boolean"
+        }
+      },
+      "title": "SlidePatchHistory",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "job_id": {
+      "title": "Job Id",
+      "type": "string"
+    },
+    "user_prompt": {
+      "title": "User Prompt",
+      "type": "string"
+    },
+    "route_mode": {
+      "default": "deep_research",
+      "enum": [
+        "deep_research",
+        "direct_authoring"
+      ],
+      "title": "Route Mode",
+      "type": "string"
+    },
+    "state": {
+      "$ref": "#/$defs/JobState",
+      "default": "INIT_TRIAGE"
+    },
+    "deck_schema": {
+      "anyOf": [
+        {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Deck Schema"
+    },
+    "research_dossier": {
+      "anyOf": [
+        {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Research Dossier"
+    },
+    "research_gap_queries": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Research Gap Queries",
+      "type": "array"
+    },
+    "last_citation_count": {
+      "default": 0,
+      "title": "Last Citation Count",
+      "type": "integer"
+    },
+    "research_stagnant_rounds": {
+      "default": 0,
+      "title": "Research Stagnant Rounds",
+      "type": "integer"
+    },
+    "deck_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Deck Id"
+    },
+    "current_revision": {
+      "default": 0,
+      "title": "Current Revision",
+      "type": "integer"
+    },
+    "current_pptx_uri": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Current Pptx Uri"
+    },
+    "current_ast": {
+      "anyOf": [
+        {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Current Ast"
+    },
+    "slide_manifest": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Slide Manifest",
+      "type": "array"
+    },
+    "last_diagnostics": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Last Diagnostics",
+      "type": "array"
+    },
+    "pending_previews": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Pending Previews",
+      "type": "array"
+    },
+    "visual_defects": {
+      "additionalProperties": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "title": "Visual Defects",
+      "type": "object"
+    },
+    "best_revision": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/BestRevision"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "last_static_score": {
+      "default": 0.0,
+      "title": "Last Static Score",
+      "type": "number"
+    },
+    "last_composite_score": {
+      "default": 0.0,
+      "title": "Last Composite Score",
+      "type": "number"
+    },
+    "dirty_slide_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Dirty Slide Ids",
+      "type": "array"
+    },
+    "slide_patch_history": {
+      "additionalProperties": {
+        "$ref": "#/$defs/SlidePatchHistory"
+      },
+      "title": "Slide Patch History",
+      "type": "object"
+    },
+    "pending_l1_instructions": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Pending L1 Instructions",
+      "type": "object"
+    },
+    "retries": {
+      "$ref": "#/$defs/RetryCounters"
+    },
+    "budget": {
+      "$ref": "#/$defs/BudgetConfig"
+    },
+    "used_tokens": {
+      "default": 0,
+      "title": "Used Tokens",
+      "type": "integer"
+    },
+    "degradation_flags": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Degradation Flags",
+      "type": "array"
+    }
+  },
+  "required": [
+    "job_id",
+    "user_prompt"
+  ],
+  "title": "DeckJobState",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fusion.local/contracts/deck_job_state.json"
+}

@@ -1,0 +1,21 @@
+{
+  "enum": [
+    "INIT_TRIAGE",
+    "RESEARCHING",
+    "GATE_RESEARCH",
+    "PLANNING_AST",
+    "COMPILING",
+    "GATE_STATIC",
+    "PATCHING_STATIC",
+    "RENDERING_PREVIEW",
+    "VISUAL_REVIEW",
+    "PATCHING_VISUAL",
+    "DELIVERED",
+    "DELIVERED_DEGRADED",
+    "FAILED_SAFE"
+  ],
+  "title": "JobState",
+  "type": "string",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fusion.local/contracts/job_state_enum.json"
+}

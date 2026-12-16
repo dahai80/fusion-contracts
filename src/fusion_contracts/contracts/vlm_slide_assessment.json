@@ -1,0 +1,66 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "slide_id": {
+      "maxLength": 64,
+      "minLength": 2,
+      "title": "Slide Id",
+      "type": "string"
+    },
+    "critical_defects": {
+      "items": {
+        "enum": [
+          "text_truncated",
+          "element_occluded",
+          "unreadable_contrast"
+        ],
+        "type": "string"
+      },
+      "title": "Critical Defects",
+      "type": "array"
+    },
+    "actionable_fixes": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 3,
+      "title": "Actionable Fixes",
+      "type": "array"
+    },
+    "readability": {
+      "maximum": 5.0,
+      "minimum": 1.0,
+      "title": "Readability",
+      "type": "number"
+    },
+    "hierarchy": {
+      "maximum": 5.0,
+      "minimum": 1.0,
+      "title": "Hierarchy",
+      "type": "number"
+    },
+    "alignment": {
+      "maximum": 5.0,
+      "minimum": 1.0,
+      "title": "Alignment",
+      "type": "number"
+    },
+    "density_balance": {
+      "maximum": 5.0,
+      "minimum": 1.0,
+      "title": "Density Balance",
+      "type": "number"
+    }
+  },
+  "required": [
+    "slide_id",
+    "readability",
+    "hierarchy",
+    "alignment",
+    "density_balance"
+  ],
+  "title": "VlmSlideAssessment",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fusion.local/contracts/vlm_slide_assessment.json"
+}

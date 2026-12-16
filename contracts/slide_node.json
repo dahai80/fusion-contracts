@@ -1,0 +1,55 @@
+{
+  "additionalProperties": true,
+  "properties": {
+    "slide_id": {
+      "pattern": "^[a-zA-Z0-9_-]{2,48}$",
+      "title": "Slide Id",
+      "type": "string"
+    },
+    "layout": {
+      "title": "Layout",
+      "type": "string"
+    },
+    "kicker": {
+      "default": "",
+      "title": "Kicker",
+      "type": "string"
+    },
+    "title": {
+      "default": "",
+      "title": "Title",
+      "type": "string"
+    },
+    "takeaway": {
+      "default": "",
+      "title": "Takeaway",
+      "type": "string"
+    },
+    "body": {
+      "additionalProperties": true,
+      "title": "Body",
+      "type": "object"
+    },
+    "citations": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Citations",
+      "type": "array"
+    },
+    "speaker_notes": {
+      "default": "",
+      "title": "Speaker Notes",
+      "type": "string"
+    }
+  },
+  "required": [
+    "slide_id",
+    "layout"
+  ],
+  "title": "SlideNode",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fusion.local/contracts/slide_node.json"
+}

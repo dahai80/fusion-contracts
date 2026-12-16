@@ -1,0 +1,30 @@
+{
+  "properties": {
+    "patch_count": {
+      "default": 0,
+      "title": "Patch Count",
+      "type": "integer"
+    },
+    "seen_hashes": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Seen Hashes",
+      "type": "array"
+    },
+    "last_defect_count": {
+      "default": 999,
+      "title": "Last Defect Count",
+      "type": "integer"
+    },
+    "l1_downgraded": {
+      "default": false,
+      "title": "L1 Downgraded",
+      "type": "boolean"
+    }
+  },
+  "title": "SlidePatchHistory",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fusion.local/contracts/slide_patch_history.json"
+}
