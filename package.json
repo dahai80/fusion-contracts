@@ -7,7 +7,7 @@
     "types": "typescript/index.d.ts",
     "exports": {
         ".": {
-            "types": "typescript/index.d.ts"
+            "types": "./typescript/index.d.ts"
         },
         "./contracts/*.json": "./contracts/*.json",
         "./package.json": "./package.json"

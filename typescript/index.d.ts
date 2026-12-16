@@ -67,40 +67,15 @@ export interface Meta {
 export interface Theme {
     [k: string]: unknown;
 }
-export interface SlideNode {
-    slide_id: SlideId;
-    layout: Layout;
-    kicker?: Kicker;
-    title?: Title;
-    takeaway?: Takeaway;
-    body?: Body;
-    citations?: Citations;
-    speaker_notes?: SpeakerNotes;
-    [k: string]: unknown;
-}
-export interface Body {
-    [k: string]: unknown;
-}
+export type SlideNode = import("./index.js").SlideNode.SlideNode;
+export type Body = SlideNode.Body;
 
 }
 export namespace DeckJobState {
 export type JobId = string;
 export type UserPrompt = string;
 export type RouteMode = "deep_research" | "direct_authoring";
-export type JobState =
-    | "INIT_TRIAGE"
-    | "RESEARCHING"
-    | "GATE_RESEARCH"
-    | "PLANNING_AST"
-    | "COMPILING"
-    | "GATE_STATIC"
-    | "PATCHING_STATIC"
-    | "RENDERING_PREVIEW"
-    | "VISUAL_REVIEW"
-    | "PATCHING_VISUAL"
-    | "DELIVERED"
-    | "DELIVERED_DEGRADED"
-    | "FAILED_SAFE";
+export type JobState = JobStateEnum.JobState;
 export type DeckSchema = {
     [k: string]: unknown;
 } | null;
@@ -189,65 +164,21 @@ export interface DeckJobState {
 export interface VisualDefects {
     [k: string]: string[];
 }
-export interface BestRevision {
-    revision: Revision;
-    pptx_uri: PptxUri;
-    harness_score: HarnessScore;
-    remaining_warnings?: RemainingWarnings;
-    diagnostics_snapshot?: DiagnosticsSnapshot;
-    [k: string]: unknown;
-}
+export type BestRevision = import("./index.js").BestRevision.BestRevision;
 export interface SlidePatchHistory {
     [k: string]: SlidePatchHistory1;
 }
-export interface SlidePatchHistory1 {
-    patch_count?: PatchCount;
-    seen_hashes?: SeenHashes;
-    last_defect_count?: LastDefectCount;
-    l1_downgraded?: L1Downgraded;
-    [k: string]: unknown;
-}
+export type SlidePatchHistory1 = SlidePatchHistory.SlidePatchHistory;
 export interface PendingL1Instructions {
     [k: string]: string;
 }
-export interface RetryCounters {
-    research?: Research;
-    static_patch?: StaticPatch;
-    visual_patch?: VisualPatch;
-    total_patch_calls?: TotalPatchCalls;
-    infra_transient?: InfraTransient;
-    revision_conflict?: RevisionConflict;
-    [k: string]: unknown;
-}
-export interface BudgetConfig {
-    max_wall_sec?: MaxWallSec;
-    max_tokens?: MaxTokens;
-    max_research_retries?: MaxResearchRetries;
-    max_static_patch_rounds?: MaxStaticPatchRounds;
-    max_visual_patch_rounds?: MaxVisualPatchRounds;
-    max_slide_patches?: MaxSlidePatches;
-    max_total_patch_calls?: MaxTotalPatchCalls;
-    min_score_gain_per_round?: MinScoreGainPerRound;
-    [k: string]: unknown;
-}
+export type RetryCounters = import("./index.js").RetryCounters.RetryCounters;
+export type BudgetConfig = import("./index.js").BudgetConfig.BudgetConfig;
 
 }
 export namespace DeliveryResult {
 export type JobId = string;
-export type JobState =
-    | "INIT_TRIAGE"
-    | "RESEARCHING"
-    | "GATE_RESEARCH"
-    | "PLANNING_AST"
-    | "COMPILING"
-    | "GATE_STATIC"
-    | "PATCHING_STATIC"
-    | "RENDERING_PREVIEW"
-    | "VISUAL_REVIEW"
-    | "PATCHING_VISUAL"
-    | "DELIVERED"
-    | "DELIVERED_DEGRADED"
-    | "FAILED_SAFE";
+export type JobState = JobStateEnum.JobState;
 export type PptxUri = string | null;
 export type Revision = number | null;
 export type HarnessScore = number | null;
@@ -327,20 +258,8 @@ export interface ReplaceSlideOp {
     slide_id: SlideId;
     slide: SlideNode;
 }
-export interface SlideNode {
-    slide_id: SlideId1;
-    layout: Layout;
-    kicker?: Kicker;
-    title?: Title;
-    takeaway?: Takeaway;
-    body?: Body;
-    citations?: Citations;
-    speaker_notes?: SpeakerNotes;
-    [k: string]: unknown;
-}
-export interface Body {
-    [k: string]: unknown;
-}
+export type SlideNode = import("./index.js").SlideNode.SlideNode;
+export type Body = SlideNode.Body;
 export interface InsertAfterOp {
     op: Op1;
     target_slide_id: TargetSlideId;
@@ -374,40 +293,14 @@ export type Op2 = "delete_slide";
 export type SlideId2 = string;
 export type Op3 = "reorder_slides";
 export type SlideIds = string[];
-export type Model = (ReplaceSlideOp | InsertAfterOp | DeleteSlideOp | ReorderSlidesOp)[];
+export type Model = PatchOperation.Model[];
 
-export interface ReplaceSlideOp {
-    op: Op;
-    slide_id: SlideId;
-    slide: SlideNode;
-}
-export interface SlideNode {
-    slide_id: SlideId1;
-    layout: Layout;
-    kicker?: Kicker;
-    title?: Title;
-    takeaway?: Takeaway;
-    body?: Body;
-    citations?: Citations;
-    speaker_notes?: SpeakerNotes;
-    [k: string]: unknown;
-}
-export interface Body {
-    [k: string]: unknown;
-}
-export interface InsertAfterOp {
-    op: Op1;
-    target_slide_id: TargetSlideId;
-    slide: SlideNode;
-}
-export interface DeleteSlideOp {
-    op: Op2;
-    slide_id: SlideId2;
-}
-export interface ReorderSlidesOp {
-    op: Op3;
-    slide_ids: SlideIds;
-}
+export type ReplaceSlideOp = PatchOperation.ReplaceSlideOp;
+export type SlideNode = import("./index.js").SlideNode.SlideNode;
+export type Body = SlideNode.Body;
+export type InsertAfterOp = PatchOperation.InsertAfterOp;
+export type DeleteSlideOp = PatchOperation.DeleteSlideOp;
+export type ReorderSlidesOp = PatchOperation.ReorderSlidesOp;
 
 }
 export namespace RawSearchHit {

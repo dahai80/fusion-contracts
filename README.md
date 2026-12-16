@@ -42,9 +42,9 @@ schema = json.loads((CONTRACTS_DIR / "deck_ast.json").read_text())
 TypeScript is types-only:
 
 ```typescript
-import type { DeckAST, SlideNode, PatchOperation } from "@fusion/contracts";
+import type { DeckAst, SlideNode, PatchOperation } from "@fusion/contracts";
 
-const deck: DeckAST.DeckAST = {
+const deck: DeckAst.DeckAST = {
     meta: {},
     theme: {},
     slides: [] as SlideNode.SlideNode[],

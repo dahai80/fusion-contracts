@@ -29,9 +29,9 @@ assert DeckAST is ModuleDeckAST
 ```
 
 ```typescript
-import type { DeckAST, SlideNode, PatchOperation } from "@fusion/contracts";
+import type { DeckAst, SlideNode, PatchOperation } from "@fusion/contracts";
 
-const deck: DeckAST.DeckAST = {
+const deck: DeckAst.DeckAST = {
     meta: {},
     theme: {},
     slides: [] as SlideNode.SlideNode[],
