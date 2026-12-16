@@ -47,8 +47,15 @@ def test_homebrew_generator_writes_verified_formula(tmp_path, caplog):
             assert homebrew.main() == 0
     formula = output.read_text(encoding="utf-8")
     assert "virtualenv_install_with_resources" in formula
-    assert 'system "#{bin}/fusion-contracts", "verify"' in formula
+    assert 'system bin/"fusion-contracts", "verify"' in formula
     assert formula.count("resource ") == 5
+
+
+def test_homebrew_formula_satisfies_style_rules():
+    formula = homebrew.TEMPLATE
+    assert "include Language::Python::Virtualenv\n\n  desc" in formula
+    assert '"#{bin}/' not in formula.replace("#{{bin}}/", "")
+    assert formula.index('depends_on "rust" => :build') < formula.index('depends_on "python@3.12"')
 
 
 def test_homebrew_generator_does_not_write_when_publication_is_missing(tmp_path, caplog):
