@@ -6,7 +6,7 @@ Fusion Office 跨仓 JSON Schema 单一来源，提供自动生成的 Pydantic v
 
 ```bash
 python -m pip install fusion-contracts==0.1.0
-npm install @fusion/contracts@0.1.0
+npm install @fusion-contract/contracts@0.1.0
 brew tap dahai80/tap
 brew install fusion-contracts
 ```
@@ -29,7 +29,7 @@ assert DeckAST is ModuleDeckAST
 ```
 
 ```typescript
-import type { DeckAst, SlideNode, PatchOperation } from "@fusion/contracts";
+import type { DeckAst, SlideNode, PatchOperation } from "@fusion-contract/contracts";
 
 const deck: DeckAst.DeckAST = {
     meta: {},

@@ -6,7 +6,7 @@ Canonical, versioned JSON Schemas for Fusion Office cross-repository integration
 
 ```bash
 python -m pip install fusion-contracts==0.1.0
-npm install @fusion/contracts@0.1.0
+npm install @fusion-contract/contracts@0.1.0
 brew tap dahai80/tap
 brew install fusion-contracts
 ```
@@ -42,7 +42,7 @@ schema = json.loads((CONTRACTS_DIR / "deck_ast.json").read_text())
 TypeScript is types-only:
 
 ```typescript
-import type { DeckAst, SlideNode, PatchOperation } from "@fusion/contracts";
+import type { DeckAst, SlideNode, PatchOperation } from "@fusion-contract/contracts";
 
 const deck: DeckAst.DeckAST = {
     meta: {},
@@ -52,7 +52,7 @@ const deck: DeckAst.DeckAST = {
 const operation: PatchOperation.Model = { op: "delete_slide", slide_id: "slide-01" };
 
 // Resolve JSON Schemas at runtime through require.resolve or import.meta.resolve:
-// "@fusion/contracts/contracts/deck_ast.json"
+// "@fusion-contract/contracts/contracts/deck_ast.json"
 ```
 
 ## Scope
