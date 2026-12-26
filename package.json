@@ -3,6 +3,10 @@
     "version": "0.1.1",
     "description": "Versioned JSON Schema contracts and generated types for Fusion",
     "license": "Apache-2.0",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/dahai80/fusion-contracts.git"
+    },
     "type": "module",
     "types": "typescript/index.d.ts",
     "exports": {
