@@ -5,7 +5,7 @@ backend-path = ["."]
 
 [project]
 name = "fusion-contracts"
-version = "0.1.0"
+version = "0.1.1"
 description = "Versioned JSON Schema contracts and generated types for Fusion"
 readme = "README.md"
 license = "Apache-2.0"
