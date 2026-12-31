@@ -225,3 +225,32 @@ def validate_deck_slide_payload(slide: Any) -> list[str]:
     except ValidationError as exc:
         return [f"{'.'.join(str(p) for p in err['loc'])}: {err['msg']}" for err in exc.errors()]
     return []
+
+
+__all__ = [
+    "ArchEdge",
+    "ArchLayer",
+    "ArchNode",
+    "ArchitectureFlowBody",
+    "CardGridBody",
+    "ChartCalloutBody",
+    "ChartInsight",
+    "ChartSeries",
+    "ChartSpec",
+    "CodeBlock",
+    "ColumnItem",
+    "ColumnPane",
+    "ComparisonMatrixBody",
+    "ContentCard",
+    "CoverBody",
+    "DeckBody",
+    "DeckSlidePayload",
+    "KpiCard",
+    "KpiGridBody",
+    "MatrixColumn",
+    "SectionDividerBody",
+    "TimelineBody",
+    "TimelineMilestone",
+    "TwoColumnSplitBody",
+    "validate_deck_slide_payload",
+]

@@ -1,3 +1,4 @@
+import importlib
 import json
 import logging
 import re
@@ -150,9 +151,13 @@ def generate_python() -> None:
     )
     initializer = ROOT / "src" / "fusion_contracts" / "__init__.py"
     text = initializer.read_text(encoding="utf-8")
-    text = text.split("from fusion_contracts.generated import", 1)[0].rstrip()
+    text = re.split(r"\nfrom fusion_contracts\.\w+ import \*", text, maxsplit=1)[0].rstrip()
     public_names.extend(["CONTRACTS_DIR", "PACKAGE_ROOT", "__version__"])
-    text += "\nfrom fusion_contracts.generated import *  # noqa: E402,F403\n\n"
+    deck_body_module = importlib.import_module("fusion_contracts.deck_body")
+    deck_body_names = sorted(getattr(deck_body_module, "__all__", []))
+    public_names.extend(deck_body_names)
+    text += "\nfrom fusion_contracts.deck_body import *  # noqa: E402,F403\n"
+    text += "from fusion_contracts.generated import *  # noqa: E402,F403\n\n"
     text += f"__all__ = {sorted(public_names)!r}  # noqa: F405\n"
     initializer.write_text(text, encoding="utf-8")
     vlm_slide_assessment = output / "vlm_slide_assessment.py"
