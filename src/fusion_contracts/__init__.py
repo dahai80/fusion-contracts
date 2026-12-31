@@ -3,7 +3,7 @@ from pathlib import Path
 PACKAGE_ROOT = Path(__file__).resolve().parent
 CONTRACTS_DIR = PACKAGE_ROOT / "contracts"
 
-__version__ = "0.1.1"
+__version__ = "0.1.2"
 from fusion_contracts.deck_body import *  # noqa: E402,F403
 from fusion_contracts.generated import *  # noqa: E402,F403
 
