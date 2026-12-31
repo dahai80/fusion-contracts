@@ -1,39 +1,39 @@
 {
-    "name": "@fusion-contract/contracts",
-    "version": "0.1.1",
-    "description": "Versioned JSON Schema contracts and generated types for Fusion",
-    "license": "Apache-2.0",
-    "repository": {
-        "type": "git",
-        "url": "git+https://github.com/dahai80/fusion-contracts.git"
+  "name": "@fusion-contract/contracts",
+  "version": "0.1.2",
+  "description": "Versioned JSON Schema contracts and generated types for Fusion",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dahai80/fusion-contracts.git"
+  },
+  "type": "module",
+  "types": "typescript/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./typescript/index.d.ts"
     },
-    "type": "module",
-    "types": "typescript/index.d.ts",
-    "exports": {
-        ".": {
-            "types": "./typescript/index.d.ts"
-        },
-        "./contracts/*.json": "./contracts/*.json",
-        "./package.json": "./package.json"
-    },
-    "files": [
-        "contracts",
-        "typescript",
-        "README.md",
-        "LICENSE"
-    ],
-    "sideEffects": false,
-    "dependencies": {},
-    "devDependencies": {
-        "json-schema-to-typescript": "16.0.0",
-        "typescript": "^5.9.0"
-    },
-    "scripts": {
-        "generate": "node scripts/generate-typescript.mjs",
-        "test": "node --test tests/typescript.test.mjs",
-        "typecheck": "tsc --noEmit --strict --lib ES2020 --skipLibCheck typescript/index.d.ts"
-    },
-    "publishConfig": {
-        "access": "public"
-    }
+    "./contracts/*.json": "./contracts/*.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "contracts",
+    "typescript",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "dependencies": {},
+  "devDependencies": {
+    "json-schema-to-typescript": "16.0.0",
+    "typescript": "^5.9.0"
+  },
+  "scripts": {
+    "generate": "node scripts/generate-typescript.mjs",
+    "test": "node --test tests/typescript.test.mjs",
+    "typecheck": "tsc --noEmit --strict --lib ES2020 --skipLibCheck typescript/index.d.ts"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
 }
